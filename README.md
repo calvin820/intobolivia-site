@@ -26,3 +26,7 @@ Safety rules built in:
 - **Email signup:** turn on form detection in Netlify (Project configuration → Forms).
 - **Model:** override it with the `ROAD_REPORT_MODEL` environment variable.
 - **Tests:** `npm install && npm test`
+
+## Journal (`/journal.html`)
+
+Each post is a markdown file in `posts/` with front matter: `title`, `slug`, `date`, `description`, plus optional `keywords`, `kicker`, `image` and `draft: true`. Run `python3 scripts/build_journal.py` (needs `pip install markdown`) to regenerate the post pages, `journal.html` and the sitemap entries, then commit `posts/` and `site/` together. The header and footer come from `site/visit.html`, so posts always match the site.
