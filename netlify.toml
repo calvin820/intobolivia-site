@@ -1,0 +1,9 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+# Clean URL: intobolivia.com/road-report
+[[redirects]]
+  from = "/road-report"
+  to = "/road-report.html"
+  status = 200

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolivia Road &amp; Blockade Report — Into Bolivia</title>
+<meta name="description" content="Are Bolivia's roads blocked today? A plain-English report on blockades for travelers: La Paz to Copacabana, Tiwanaku, Uyuni, Cochabamba, El Alto airport and the Peru border. Checked twice a day.">
+<meta name="theme-color" content="#F5EFE3">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://intobolivia.com/road-report">
+<meta property="og:title" content="Bolivia Road & Blockade Report">
+<meta property="og:description" content="Plain-English blockade updates for travelers, checked twice a day.">
+<meta property="og:url" content="https://intobolivia.com/road-report">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE3;
+    --paper: #FBF8F1;
+    --ink: #2B2420;
+    --muted: #6E625A;
+    --line: #E2D8C6;
+    --terracotta: #A9502F;
+    --blocked: #B23A2E;
+    --blocked-bg: #F6DED8;
+    --disrupt: #9A6A10;
+    --disrupt-bg: #F5E8C8;
+    --clear: #3E6B4A;
+    --clear-bg: #DFEBDD;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 Mulish, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--terracotta); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  header.site { border-bottom: 1px solid var(--line); }
+  header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 600 22px "Cormorant Garamond", serif; letter-spacing: .02em; }
+  .brand svg { width: 26px; height: 26px; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 14px; margin-left: 18px; }
+  nav a:hover { color: var(--terracotta); }
+
+  .hero { padding: 48px 0 20px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 12px; color: var(--terracotta); font-weight: 600; }
+  h1 { font: 600 clamp(34px, 6vw, 52px)/1.05 "Cormorant Garamond", serif; margin: 8px 0 14px; }
+  .lede { font-size: 18px; color: var(--muted); max-width: 640px; margin: 0; }
+
+  .checked { margin: 26px 0 8px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; color: var(--muted); }
+  .checked strong { color: var(--ink); }
+  .warn { background: var(--disrupt-bg); color: #6b4a08; border-radius: 10px; padding: 12px 16px; font-size: 14px; margin: 12px 0; display: none; }
+
+  .overall { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 16px 0 26px; font-size: 16px; }
+  .overall b { font-weight: 600; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .routes { display: grid; gap: 12px; }
+  .route { background: var(--paper); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .route.blocked { border-left-color: var(--blocked); }
+  .route.disruptions { border-left-color: var(--disrupt); }
+  .route.none_reported { border-left-color: var(--clear); }
+  .route-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .route h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .pill { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .pill.blocked { background: var(--blocked-bg); color: var(--blocked); }
+  .pill.disruptions { background: var(--disrupt-bg); color: var(--disrupt); }
+  .pill.none_reported { background: var(--clear-bg); color: var(--clear); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .route p { margin: 8px 0 0; }
+  .route ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+  .route li { margin: 2px 0; }
+
+  .loading { color: var(--muted); padding: 24px 0; }
+
+  section.block { margin: 46px 0; }
+  h2 { font: 600 30px/1.15 "Cormorant Garamond", serif; margin: 0 0 12px; }
+  .tips li { margin: 6px 0; }
+
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { font: 600 22px "Cormorant Garamond", serif; margin: 0 0 6px; }
+  .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+  .btn { display: inline-block; background: var(--ink); color: var(--cream); text-decoration: none; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; border: 0; cursor: pointer; }
+  .btn:hover { background: var(--terracotta); }
+
+  form.signup { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  form.signup input[type=email] { flex: 1 1 220px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: inherit; }
+
+  .fine { font-size: 13px; color: var(--muted); }
+  footer.site { border-top: 1px solid var(--line); margin-top: 60px; padding: 26px 0 40px; font-size: 14px; color: var(--muted); }
+  footer.site a { color: var(--muted); margin-right: 14px; }
+
+  @media (max-width: 640px) {
+    .cta { grid-template-columns: 1fr; }
+    nav a { margin: 0 14px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <!-- Stepped cross mark -->
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#2B2420" d="M11 1h8v4h4v6h6v8h-6v6h-4v4h-8v-4H7v-6H1v-8h6V5h4z"/><circle cx="15" cy="15" r="3.2" fill="#F5EFE3"/></svg>
+      Into Bolivia
+    </a>
+    <nav>
+      <a href="/visit">Visit</a>
+      <a href="/founding-expedition">Founding Expedition</a>
+      <a href="/author-expeditions">Author Expeditions</a>
+      <a href="/invest">Invest</a>
+      <a href="/buy">Buy</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Road &amp; Blockade Report</div>
+    <h1>Are Bolivia's roads blocked today?</h1>
+    <p class="lede">Bloqueos are part of life in Bolivia, and they can change a trip overnight. This page reads the Bolivian news twice a day and tells you, in plain English, what's being reported on the routes travelers actually use.</p>
+  </div>
+
+  <div class="checked" id="checked">
+    <span>Last checked: <strong id="checked-at">loading…</strong></span>
+    <span>Updates around 6 AM and 6 PM Bolivia time</span>
+  </div>
+  <div class="warn" id="warn"></div>
+
+  <div class="overall" id="overall" hidden></div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--blocked)"></i> Blocked (reported)</span>
+    <span><i class="dot" style="background:var(--disrupt)"></i> Disruptions reported or threatened</span>
+    <span><i class="dot" style="background:var(--clear)"></i> No blockades reported (not a guarantee)</span>
+  </div>
+
+  <div class="routes" id="routes"><div class="loading">Loading the latest report…</div></div>
+
+  <p class="fine" style="margin-top:16px">This report is generated automatically from news headlines and can miss things or lag behind events. It is not official advice. Before any road trip, confirm with your hotel or tour operator on the morning you leave, and check the
+    <a href="https://travel.state.gov/en/international-travel/travel-advisories/destination.bol.html" rel="noopener" target="_blank">US</a>,
+    <a href="https://www.gov.uk/foreign-travel-advice/bolivia" rel="noopener" target="_blank">UK</a> and
+    <a href="https://travel.gc.ca/destinations/bolivia" rel="noopener" target="_blank">Canadian</a> government travel advice.</p>
+
+  <section class="block">
+    <h2>Get blockade alerts by email</h2>
+    <p>When a major route goes red, we'll email you, along with occasional notes from Bolivia. No spam.</p>
+    <form class="signup" name="road-alerts" method="POST" data-netlify="true" netlify-honeypot="company" action="/road-report?subscribed=1">
+      <input type="hidden" name="form-name" value="road-alerts">
+      <p hidden><label>Leave empty: <input name="company"></label></p>
+      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+      <button class="btn" type="submit">Sign me up</button>
+    </form>
+    <p class="fine" id="thanks" hidden>Thanks, you're on the list.</p>
+  </section>
+
+  <section class="block">
+    <h2>How to travel around bloqueos</h2>
+    <ul class="tips">
+      <li><b>Build in buffer days.</b> If you have five days, plan as if you have four.</li>
+      <li><b>Ask the morning of.</b> Tour operators and hotels know by early morning whether your road is open.</li>
+      <li><b>Fly between cities when roads are tense.</b> Domestic flights often keep running when highways close.</li>
+      <li><b>Never try to push through a blockade.</b> Turn back or wait. They usually lift.</li>
+      <li><b>Leave extra time for El Alto airport</b> when protests are reported in El Alto.</li>
+    </ul>
+  </section>
+
+  <section class="block cta">
+    <div class="card">
+      <h3>The book</h3>
+      <p><i>Why Not Bolivia?</i> follows the road from Machu Picchu into Bolivia, in search of the Garden of Eden. It's part travel guide, part family story, part argument for a country the world overlooks.</p>
+      <a class="btn" href="/buy">Get the book</a>
+    </div>
+    <div class="card">
+      <h3>Travel with the author</h3>
+      <p>Small-group routes through Bolivia based on the book, led by someone who grew up here and knows when the roads close.</p>
+      <a class="btn" href="/author-expeditions">See Author Expeditions</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Explore, build and belong in Bolivia.</p>
+    <p>
+      <a href="/visit">Visit</a><a href="/founding-expedition">Founding Expedition</a><a href="/author-expeditions">Author Expeditions</a><a href="/invest">Invest</a><a href="/buy">Buy</a>
+    </p>
+    <p><a href="mailto:calvin@intobolivia.com">calvin@intobolivia.com</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LABEL = { blocked: "Blocked (reported)", disruptions: "Disruptions", none_reported: "No blockades reported" };
+
+  if (location.search.indexOf("subscribed=1") > -1) document.getElementById("thanks").hidden = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmt(iso) {
+    try {
+      return new Date(iso).toLocaleString("en-US", { timeZone: "America/La_Paz", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " (La Paz time)";
+    } catch (e) { return iso; }
+  }
+  function shortDate(iso) {
+    try { return new Date(iso).toLocaleDateString("en-US", { timeZone: "America/La_Paz", month: "short", day: "numeric" }); } catch (e) { return ""; }
+  }
+  function safeLink(u) { return /^https?:\/\//i.test(u) ? u : "#"; }
+
+  function render(r) {
+    var routesEl = document.getElementById("routes");
+    var warn = document.getElementById("warn");
+    if (r.pending) {
+      document.getElementById("checked-at").textContent = "first report is being prepared";
+      routesEl.innerHTML = '<div class="loading">The first report is being prepared. Check back in a few minutes.</div>';
+      return;
+    }
+    document.getElementById("checked-at").textContent = fmt(r.checkedAt);
+
+    var ageH = (Date.now() - new Date(r.checkedAt).getTime()) / 36e5;
+    if (r.stale || ageH > 18) {
+      warn.style.display = "block";
+      warn.textContent = "Heads up: this report hasn't updated on schedule, so it may be out of date. Confirm locally before you travel.";
+    }
+
+    var ov = document.getElementById("overall");
+    if (r.overall) { ov.hidden = false; ov.innerHTML = "<b>Today's picture:</b> " + esc(r.overall); }
+
+    // Most serious first
+    var order = { blocked: 0, disruptions: 1, none_reported: 2 };
+    var routes = (r.routes || []).slice().sort(function (a, b) { return order[a.status] - order[b.status]; });
+
+    routesEl.innerHTML = routes.map(function (x) {
+      var src = (x.sources || []).map(function (s) {
+        return '<li><a href="' + esc(safeLink(s.link)) + '" rel="noopener nofollow" target="_blank">' + esc(s.title) + "</a>" +
+          (s.source ? " — " + esc(s.source) : "") + (s.published ? ", " + esc(shortDate(s.published)) : "") + "</li>";
+      }).join("");
+      return '<article class="route ' + esc(x.status) + '">' +
+        '<div class="route-top"><h3>' + esc(x.name) + '</h3><span class="pill ' + esc(x.status) + '">' + esc(LABEL[x.status] || x.status) + "</span></div>" +
+        "<p>" + esc(x.summary) + "</p>" +
+        (src ? "<ul>" + src + "</ul>" : "") +
+        "</article>";
+    }).join("");
+  }
+
+  fetch("/api/road-report", { cache: "no-store" })
+    .then(function (res) { return res.json(); })
+    .then(render)
+    .catch(function () {
+      document.getElementById("checked-at").textContent = "unavailable";
+      document.getElementById("routes").innerHTML = '<div class="loading">The report couldn\'t load right now. Please try again shortly.</div>';
+    });
+})();
+</script>
+</body>
+</html>

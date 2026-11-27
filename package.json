@@ -1,0 +1,17 @@
+{
+  "name": "intobolivia-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx test/report.test.mts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2",
+    "fast-xml-parser": "^5.12.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
