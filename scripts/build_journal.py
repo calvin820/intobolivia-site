@@ -34,7 +34,10 @@ def parse_post(path: Path) -> dict:
     for line in m.group(1).splitlines():
         if ":" in line:
             k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip()
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            meta[k.strip()] = v
     for req in ("title", "slug", "date", "description"):
         if not meta.get(req):
             raise ValueError(f"{path.name}: missing '{req}'")
