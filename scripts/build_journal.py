@@ -218,7 +218,7 @@ def update_sitemap(posts):
 
 
 def main():
-    posts = [parse_post(f) for f in sorted(POSTS.glob("*.md"))]
+    posts = [parse_post(f) for f in sorted(POSTS.glob("*.md")) if not f.name.startswith("_")]
     posts = [p for p in posts if not p.get("draft")]
     posts.sort(key=lambda p: p["date"], reverse=True)
     header, footer = site_chrome()
